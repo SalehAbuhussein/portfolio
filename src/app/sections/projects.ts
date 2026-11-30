@@ -36,7 +36,6 @@ import { Reveal } from '../reveal';
   styles: `
     .grid { display: grid; gap: 16px; }
     @media (min-width: 720px) { .grid { grid-template-columns: repeat(2, 1fr); } }
-    @media (min-width: 1000px) { .grid { grid-template-columns: repeat(3, 1fr); } }
     .proj { position: relative; display: grid; align-content: start; gap: 8px; padding: 28px; }
     .tag {
       justify-self: start; font-size: 0.75rem; font-weight: 700; padding: 4px 10px; border-radius: 999px;

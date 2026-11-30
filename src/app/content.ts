@@ -92,21 +92,6 @@ export const projectGroups: ProjectGroup[] = [
     ],
   },
   {
-    title: 'Angular',
-    projects: [
-      {
-        name: 'Angular-Material-Storybook',
-        url: gh('Angular-Material-Storybook'),
-        description: 'Angular Material components documented in Storybook.',
-      },
-      {
-        name: 'Angular-Movies',
-        url: gh('Angular-Movies'),
-        description: 'A movie browsing app.',
-      },
-    ],
-  },
-  {
     title: '.NET desktop',
     projects: [
       {
