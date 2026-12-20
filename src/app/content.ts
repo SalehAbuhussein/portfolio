@@ -43,14 +43,14 @@ export interface Links {
 
 export const profile: Profile = {
   name: 'Saleh Abuhussein',
-  headline: 'Angular frontend developer',
+  headline: 'Full-stack developer, Angular and .NET',
   location: 'Amman, Jordan',
   intro:
     'I work on the frontend at Motory, an automotive marketplace. I was one of four developers who rebuilt its jQuery platform in Angular. I built the multi-criteria filtering system used across the platform, and cut image payload on Mazad by 80% to improve LCP.',
 };
 
 export const copy = {
-  netClaim: 'I also build back ends with ASP.NET Core and SQL Server, on databases I design by hand.',
+  netClaim: 'Angular in production at Motory since 2023, plus ASP.NET Core APIs on SQL Server databases I design by hand.',
   aboutLead: 'I build Angular apps for Motory, an automotive marketplace, and I like owning the whole path from database table to rendered page.',
   aboutBody: 'At Motory I work in Angular, TypeScript, RxJS and Signals. On the side I build full-stack projects with ASP.NET Core and SQL Server.',
   contactTitle: "Hiring for Angular or full-stack .NET? Let's talk.",
