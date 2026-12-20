@@ -11,7 +11,7 @@ import { Reveal } from '../reveal';
       <h2 class="section-title" id="projects-title" appReveal>Projects<span class="dot">.</span></h2>
       <ul class="grid">
         @for (p of projects; track p.name; let i = $index) {
-          <li class="card proj" [id]="p.name.toLowerCase()" [appReveal]="(i % 3) * 100">
+          <li class="card proj" [id]="p.name.toLowerCase().replaceAll(' ', '-')" [appReveal]="(i % 3) * 100">
             <p class="tag">{{ p.group }}</p>
             <h3>
               @if (p.url) {

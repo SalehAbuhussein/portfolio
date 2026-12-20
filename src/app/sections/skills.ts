@@ -25,7 +25,7 @@ import { Reveal } from '../reveal';
   `,
   styles: `
     .groups { display: grid; gap: 16px; }
-    @media (min-width: 900px) { .groups { grid-template-columns: repeat(3, 1fr); } }
+    @media (min-width: 760px) { .groups { grid-template-columns: repeat(2, 1fr); } }
     .group { padding: 28px; }
     h3 { font-size: 1.125rem; font-weight: 800; margin-bottom: 16px; }
     ul { display: flex; flex-wrap: wrap; gap: 8px; }
