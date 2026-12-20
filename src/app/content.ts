@@ -29,7 +29,8 @@ export interface Experience {
   role: string;
   company: string;
   period: string;
-  highlights: string[];
+  /** A string, or a bullet with sub-bullets. */
+  highlights: (string | { text: string; items: string[] })[];
 }
 
 export interface Education {
@@ -184,8 +185,15 @@ export const experience: Experience[] = [
     period: 'Jul 2023 to present',
     highlights: [
       'Rebuilt the legacy jQuery platform in Angular as part of a team of four: core customer-facing products with responsive SCSS layouts, wired to back-end REST APIs through JWT authentication, role-based access, route guards and HTTP interceptors.',
-      "Built the New Cars listing and search experience and Motory's reusable multi-criteria filtering system, which other features reuse instead of rebuilding filtering.",
-      'Integrated Firebase Realtime Database so auction data updates live, and improved LCP on a landing page by cutting image payload 80% with priority hints, lazy loading and technical SEO.',
+      'Built the multi-criteria filtering system that several Motory features now share, including the New Cars listing and search pages, which I also built. A new feature plugs into it instead of writing its own filters.',
+      {
+        text: "Built nearly all of Mazad's frontend, Motory's car auction product.",
+        items: [
+          'The auction listing with filters, and the auction details page.',
+          'Live auction data with Firebase Realtime Database, which I learned for this project.',
+          'On my own initiative, cut image payload on the landing page by 80% with priority hints, lazy loading and technical SEO, which improved LCP.',
+        ],
+      },
       'Built REST API endpoints in PHP with Yii2, working directly with the mobile team and business stakeholders on requirements and integration.',
       'Own features from refinement through Jenkins CI/CD release and production verification. Debug cross-module defects, write unit tests with Jasmine, Karma and Vitest, and review code with designers, QA and back-end developers.',
       'Onboard and mentor new developers and interns, and introduced Angular Signals to the frontend team through internal knowledge-sharing sessions.',

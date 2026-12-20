@@ -1,5 +1,7 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { experience } from '../content';
+import { Experience, experience } from '../content';
+
+type Highlight = Experience['highlights'][number];
 import { Reveal } from '../reveal';
 
 @Component({
@@ -16,8 +18,19 @@ import { Reveal } from '../reveal';
             <h3>{{ job.role }}</h3>
             <p class="company">{{ job.company }}</p>
             <ul>
-              @for (h of job.highlights; track h) {
-                <li>{{ h }}</li>
+              @for (h of job.highlights; track $index) {
+                @if (isGroup(h)) {
+                  <li>
+                    {{ h.text }}
+                    <ul class="sub">
+                      @for (s of h.items; track s) {
+                        <li>{{ s }}</li>
+                      }
+                    </ul>
+                  </li>
+                } @else {
+                  <li>{{ h }}</li>
+                }
               }
             </ul>
           </li>
@@ -41,9 +54,14 @@ import { Reveal } from '../reveal';
     .company { font-weight: 600; color: var(--muted); margin-bottom: 12px; }
     ul { display: grid; gap: 8px; max-width: 70ch; }
     ul li { color: var(--muted); padding-left: 18px; position: relative; }
+    .sub { margin-top: 8px; }
+    .sub li::before { background: transparent; border: 1.5px solid var(--accent-2); }
     ul li::before { content: ''; position: absolute; left: 0; top: 0.7em; width: 6px; height: 6px; border-radius: 50%; background: var(--accent-2); }
   `,
 })
 export class ExperienceSection {
   protected readonly jobs = experience;
+  protected isGroup(h: Highlight): h is Exclude<Highlight, string> {
+    return typeof h !== 'string';
+  }
 }
