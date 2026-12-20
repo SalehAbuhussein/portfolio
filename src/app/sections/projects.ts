@@ -23,6 +23,14 @@ import { Reveal } from '../reveal';
               }
             </h3>
             <p class="muted">{{ p.description }}</p>
+            @if (p.highlight) {
+              <p class="hl">{{ p.highlight }}</p>
+            }
+            <ul class="stack" aria-label="Built with">
+              @for (t of p.stack; track t) {
+                <li>{{ t }}</li>
+              }
+            </ul>
             @if (p.url) {
               <svg class="arrow" aria-hidden="true" width="20" height="20" viewBox="0 0 20 20">
                 <path d="M5 15 15 5M7 5h8v8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
@@ -43,6 +51,12 @@ import { Reveal } from '../reveal';
     }
     h3 { font-size: 1.25rem; font-weight: 800; letter-spacing: -0.02em; line-height: 1.25; overflow-wrap: anywhere; padding-right: 28px; }
     h3 a { text-decoration: none; }
+    .hl { font-size: 0.95rem; line-height: 1.55; }
+    .stack { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; padding: 0; list-style: none; }
+    .stack li {
+      font-size: 0.75rem; font-weight: 600; padding: 3px 9px; border-radius: 6px;
+      color: var(--muted); border: 1px solid color-mix(in srgb, var(--muted) 30%, transparent);
+    }
     /* the whole card is the click target */
     h3 a::after { content: ''; position: absolute; inset: 0; border-radius: inherit; }
     .arrow { position: absolute; top: 28px; right: 24px; color: var(--muted); transition: transform 350ms var(--ease), color 250ms ease-out; }

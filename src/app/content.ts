@@ -13,6 +13,9 @@ export interface SkillGroup {
 export interface Project {
   name: string;
   description: string;
+  /** The hardest or most telling part of the build. */
+  highlight?: string;
+  stack: string[];
   /** Omitted when there is no public repo. */
   url?: string;
 }
@@ -87,7 +90,10 @@ export const projectGroups: ProjectGroup[] = [
         name: 'Clinic-Management-System',
         url: gh('Clinic-Management-System'),
         description:
-          'Appointments, visits and clinical records. Angular front end (signals, Material 3) with an ASP.NET Core 8 API using raw ADO.NET.',
+          'Appointments, patient files and visit records for a small clinic, with separate views for reception, doctors and admins.',
+        highlight:
+          'Hand-written SQL with no ORM, JWT auth with rotating refresh tokens, and unique indexes so a double check-in returns a 409 instead of a duplicate row.',
+        stack: ['Angular', 'Signals', 'Material 3', 'ASP.NET Core 8', 'ADO.NET', 'SQL Server', 'JWT'],
       },
     ],
   },
@@ -97,17 +103,22 @@ export const projectGroups: ProjectGroup[] = [
       {
         name: 'Car-Rental-System',
         url: gh('Car-Rental-System'),
-        description: 'Managing cars and rentals (C#, .NET).',
+        description: 'Vehicles, customers, rentals and payments for a car rental office.',
+        highlight: 'Rental workflow with deposits, extensions, returns and refunds, with vehicle availability updated automatically.',
+        stack: ['C#', 'WinForms', 'SQL Server'],
       },
       {
         name: 'Cafe-POS',
         url: gh('Cafe-POS'),
-        description: 'A point-of-sale application for a cafe (C#, .NET).',
+        description: 'Point of sale for a cafe: orders, inventory and a daily sales dashboard.',
+        highlight: 'Full and partial refunds and owner and cashier roles, on a database schema I designed.',
+        stack: ['C#', 'WinForms', 'SQL Server'],
       },
       {
         name: 'DVLD',
         description:
-          'A Driving & Vehicle License Department application for license applications, tests and issuing (C#, .NET).',
+          'A Driving & Vehicle License Department application for license applications, tests and issuing.',
+        stack: ['C#', '.NET'],
       },
     ],
   },
