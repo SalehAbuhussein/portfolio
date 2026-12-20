@@ -187,7 +187,7 @@ export const experience: Experience[] = [
       'Rebuilt the legacy jQuery platform in Angular as part of a team of four: core customer-facing products with responsive SCSS layouts, wired to back-end REST APIs through JWT authentication, role-based access, route guards and HTTP interceptors.',
       'Built the multi-criteria filtering system that several Motory features now share, including the New Cars listing and search pages, which I also built. A new feature plugs into it instead of writing its own filters.',
       {
-        text: "Built nearly all of Mazad's frontend, Motory's car auction product.",
+        text: "Built nearly all of Mazad, Motory's car auction product.",
         items: [
           'The auction listing with filters, and the auction details page.',
           'Live auction data with Firebase Realtime Database, which I learned for this project.',
