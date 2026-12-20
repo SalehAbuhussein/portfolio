@@ -184,13 +184,20 @@ export const experience: Experience[] = [
     company: 'Motory (Abdul Latif Jameel Technology, KSA), Amman, Jordan',
     period: 'Jul 2023 to present',
     highlights: [
-      'Rebuilt the legacy jQuery platform in Angular as part of a team of four: core customer-facing products with responsive SCSS layouts, wired to back-end REST APIs through JWT authentication, role-based access, route guards and HTTP interceptors.',
-      'Built the multi-criteria filtering system that several Motory features now share, including the New Cars listing and search pages, which I also built. A new feature plugs into it instead of writing its own filters.',
       {
-        text: "Built nearly all of Mazad, Motory's car auction product.",
+        text: 'Motory',
         items: [
-          'The auction listing with filters, and the auction details page.',
-          'Live auction data with Firebase Realtime Database, which I learned for this project.',
+          'Rebuilt the legacy jQuery platform in Angular as part of a team of four.',
+          'Built core customer-facing products with responsive SCSS layouts.',
+          'Connected them to the back-end REST APIs with JWT authentication, role-based access, route guards and HTTP interceptors.',
+          'Built the multi-criteria filtering system that several features now share, and the New Cars listing and search pages that run on it. A new feature plugs into it instead of writing its own filters.',
+        ],
+      },
+      {
+        text: 'Mazad, car auction platform',
+        items: [
+          'Built nearly all of it, including the auction listing with filters and the auction details page.',
+          'Learned Firebase Realtime Database to make auction data update live.',
           'On my own initiative, cut image payload on the landing page by 80% with priority hints, lazy loading and technical SEO, which improved LCP.',
         ],
       },

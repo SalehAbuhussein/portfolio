@@ -21,7 +21,7 @@ import { Reveal } from '../reveal';
               @for (h of job.highlights; track $index) {
                 @if (isGroup(h)) {
                   <li>
-                    {{ h.text }}
+                    <strong class="grp">{{ h.text }}</strong>
                     <ul class="sub">
                       @for (s of h.items; track s) {
                         <li>{{ s }}</li>
@@ -54,6 +54,7 @@ import { Reveal } from '../reveal';
     .company { font-weight: 600; color: var(--muted); margin-bottom: 12px; }
     ul { display: grid; gap: 8px; max-width: 70ch; }
     ul li { color: var(--muted); padding-left: 18px; position: relative; }
+    .grp { color: var(--text); font-weight: 700; }
     .sub { margin-top: 8px; }
     .sub li::before { background: transparent; border: 1.5px solid var(--accent-2); }
     ul li::before { content: ''; position: absolute; left: 0; top: 0.7em; width: 6px; height: 6px; border-radius: 50%; background: var(--accent-2); }
